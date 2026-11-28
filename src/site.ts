@@ -20,7 +20,7 @@ export const SITE = {
   telegram: '', // TODO: Telegram group link. Empty hides every Telegram mention.
   lfgUrl: 'https://laissezfairegroup.com',
   genzioUrl: 'https://www.genzio.co',
-  ga4Id: '', // TODO: GA4 measurement ID (G-XXXXXXX). Empty turns analytics off.
+  ga4Id: 'G-EDLYKL8GZQ', // GA4 property "action.ceo" in the Action Enterprise Solutions account. Empty turns analytics off.
   turnstileSiteKey: '0x4AAAAAAGH9wIco4yTHXkii',
   consentVersion: '2026-11-15',
   indexNowKey: '2dfe00ab9adf93cea3f2c1cfdddf3ac0', // Public key. The file public/<key>.txt holds the same value.

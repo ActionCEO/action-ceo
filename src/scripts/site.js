@@ -313,10 +313,12 @@ if (GA) {
     try { localStorage.removeItem('consent'); } catch {}
     banner.hidden = false; banner.querySelector('button')?.focus();
   }); });
-  // Outbound clicks to YouTube, only once analytics is allowed and loaded.
+  // Outbound clicks to YouTube and Amazon (the Cyber Monday referral links), only once analytics is allowed and loaded.
   document.addEventListener('click', (e) => {
     const a = on && e.target.closest && e.target.closest('a[href]');
-    if (a && /(^|\.)(youtube\.com|youtu\.be)$/.test(a.hostname)) gtag('event', 'youtube_click', { link_url: a.href, link_text: (a.textContent || '').replace(/,? ?opens in a new tab/i, '').trim().slice(0, 80), page_path: location.pathname, transport_type: 'beacon' });
+    if (!a) return;
+    const ev = /(^|\.)(youtube\.com|youtu\.be)$/.test(a.hostname) ? 'youtube_click' : /(^|\.)amazon\.com$/.test(a.hostname) ? 'amazon_click' : '';
+    if (ev) gtag('event', ev, { link_url: a.href, link_text: (a.querySelector('.dl-name')?.firstChild?.textContent || a.textContent || '').replace(/,? ?opens in a new tab/i, '').trim().slice(0, 80), page_path: location.pathname, transport_type: 'beacon' });
   });
   geo().then((c) => start(mustAsk(c)));
 }
