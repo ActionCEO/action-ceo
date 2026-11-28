@@ -325,9 +325,11 @@ if (GA) {
 
 // Hero background video: desktop only, never with reduced motion or data saver. The still stays underneath as the fallback.
 const hv = document.querySelector('[data-hero-video]');
-if (hv && !reduce && innerWidth > 800 && !(navigator.connection && navigator.connection.saveData)) {
+// Phones and tablets (the 1100px layout) get a tall 3:4 cut framed on Action; desktop gets the wide one.
+// Save-Data and reduce motion keep the still photo.
+if (hv && !reduce && !(navigator.connection && navigator.connection.saveData)) {
   hv.addEventListener('playing', () => { hv.style.opacity = 1; }, { once: true });
-  hv.src = hv.dataset.src;
+  hv.src = innerWidth <= 1100 && hv.dataset.srcPhone ? hv.dataset.srcPhone : hv.dataset.src;
   hv.play().catch(() => {});
 }
 
