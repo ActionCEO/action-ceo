@@ -14,8 +14,9 @@ const isAmz = (u: string) => u.includes('amazon.com');
 <PageHero img="studio-warm" big={1156} w={1156} h={650} alt="Action smiling at the camera in his studio" pos="50% 25%" posPhone="50% 20%">
 <h1 class="hero-h1">Cyber Monday deals worth your money.</h1>
 <p class="hero-p">The mainstream Amazon deals first: stocking stuffers, headphones, TVs, laptops and home. Then creator gear, AI tools and crypto security. Same order as my Cyber Monday video on <a class="uline" href={SITE.youtube}>{SITE.channel}</a>.</p>
+<p class="dl-disc">Amazon links on this page are affiliate links. As an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</p>
 <p><a class="btn no-ext" href={allDealsUrl} rel="sponsored nofollow noopener" target="_blank">Shop all Amazon Cyber Monday deals<span class="sr">, opens in a new tab</span></a></p>
-<p class="dl-note">Prices checked {checked}. Amazon's sale runs through {saleEnds}, and prices move fast, so check the price on the page before you buy. As an Amazon Associate I earn from qualifying purchases. Links to other brands go straight to them and pay me nothing. Nothing here is financial advice.</p>
+<p class="dl-note">Prices checked {checked}. Amazon's sale runs through {saleEnds}, and prices move fast, so check the price on the page before you buy. Links to other brands go straight to them and pay me nothing. Nothing here is financial advice.</p>
 </PageHero>
 
 <nav class="pad dl-nav" aria-label="Deal sections">
@@ -27,12 +28,12 @@ const isAmz = (u: string) => u.includes('amazon.com');
 <section class:list={['pad dl-sec', i % 2 ? 'alt' : '']} id={s.id} aria-labelledby={`${s.id}-h`}>
 <p class="dl-part">{s.part}</p>
 <h2 class="sec-h" id={`${s.id}-h`}>{s.title}</h2>
-<p class="dl-sub">{s.sub}</p>
+<p class="dl-sub">{s.sub}{s.deals.some(([, , , , , u]) => isAmz(u)) && <span class="dl-aff"> Amazon links are affiliate links.</span>}</p>
 <ul class="dl-list" role="list">
 {s.deals.map(([name, now, was, tag, why, url, ends]) => (
 <li><a class="dl no-ext" href={url} target="_blank" rel={isAmz(url) ? 'sponsored nofollow noopener' : 'noopener'}>
-<span class="dl-name">{name}<span class:list={['dl-tag', tag === 'Buy' && 'buy']}>{tag}</span></span>
-<span class="dl-why">{why}</span>
+<span class="dl-name">{name}<span class="sr">. </span><span class:list={['dl-tag', tag === 'Buy' && 'buy']}>{tag}</span></span>
+<span class="sr">. </span><span class="dl-why">{why}</span>
 <span class="dl-ends">Ends {ends}</span>
 <span class="dl-go">{isAmz(url) ? 'See on Amazon' : 'See the deal'}<span class="sr">, opens in a new tab</span></span>
 <span class="dl-price"><span class="dl-now">{now}</span>{was && <span class="dl-was"><span class="sr">was </span>{was}</span>}</span>
@@ -44,14 +45,14 @@ const isAmz = (u: string) => u.includes('amazon.com');
 
 <section class="pad dl-sec" id="no-deal" aria-labelledby="no-deal-h">
 <h2 class="sec-h" id="no-deal-h">No Cyber Monday deal this year</h2>
-<p class="dl-sub">Save yourself the search. These had no real discount when I checked.</p>
+<p class="dl-sub">Save yourself the search. These had no real price cut when I checked.</p>
 <div class="dl-none">{noDeal.map(([n, t]) => <div><b>{n}</b>{t}</div>)}</div>
 </section>
 
 <section class="pad dl-sec alt" aria-labelledby="before-h">
 <h2 class="sec-h" id="before-h">Before you check out</h2>
 <p class="dl-sub">Match the exact model, size and seller. Check the last 30 to 90 days of prices on <a class="uline" href="https://keepa.com/">Keepa</a> or <a class="uline" href="https://camelcamelcamel.com/">CamelCamelCamel</a>. Most software deals only discount the first year, then renew at full price. Hardware wallets: buy from the maker's own store, never a third-party seller.</p>
-<p class="dl-note">Tags: Buy is a strong deal. Check means sources disagree on the price, or the deal is a percentage with no confirmed price yet.</p>
+<p class="dl-note">Tags: Buy is a strong deal. If you need it means a good price on something only worth it if you were already shopping for it. Maybe means it depends on how you use it. Budget pick is the cheapest one worth buying. Check means sources disagree on the price, or the deal is a percentage with no confirmed price yet.</p>
 </section>
 
 <CallOut lines={['Watch the breakdown.', "I'll tell you what's worth it."]} links={[

@@ -86,7 +86,7 @@ if (band && !reduce && !(window.CSS && CSS.supports('animation-timeline: view()'
     queued = false;
     const r = band.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
-    band.style.transform = innerWidth <= 800 ? `translateX(calc(${6 * (1 - p)}vw - ${58 * p}%))` : `translateX(${8 - 46 * p}vw)`;
+    band.style.transform = innerWidth <= 800 ? `translateX(calc(${(6 * (1 - p)).toFixed(3)}vw - ${(58 * p).toFixed(3)}%))` : `translateX(${(8 - 46 * p).toFixed(3)}vw)`;
   };
   const go = () => { if (!queued) { queued = true; requestAnimationFrame(upd); } };
   addEventListener('scroll', go, { passive: true });

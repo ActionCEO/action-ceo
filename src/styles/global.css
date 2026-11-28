@@ -15,7 +15,7 @@ input::placeholder,textarea::placeholder{color:#A5AAAF}
 summary{cursor:pointer}
 [hidden]{display:none !important}
 .skip{position:absolute;left:-9999px;top:0;background:#FFFFFF;color:#06111F;padding:12px 16px;font-weight:600;z-index:100}
-.skip:focus{left:12px;top:12px}
+.skip:focus{left:12px;top:12px}.skip:hover{color:#06111F}
 .pad{padding-left:clamp(20px,4.5vw,64px);padding-right:clamp(20px,4.5vw,64px)}
 /* Home: the nav sits over the hero photo. .nav-room holds the same height inside the hero (105px on 1 row, 165px on 2, 222px on 3). */
 .nav-over{position:absolute !important;top:0;left:0;right:0}
@@ -168,7 +168,7 @@ html .prog{display:block;animation:prog linear both;animation-timeline:scroll(ro
 .row-go{display:flex}
 .row:hover{color:#FFFFFF}
 .row:hover .row-name,.row:focus-visible .row-name{color:var(--hover);text-decoration-color:var(--hover)}
-.row:hover>svg,.row:hover .row-go{color:#69BE28}
+.row:hover>svg,.row:hover .row-go{color:var(--hover)}
 .row:hover .row-go{transform:translateX(6px)}
 .mark{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border:1px solid #12355E;border-radius:2px;background:#06111F;font:800 18px 'Montserrat',Arial,sans-serif;letter-spacing:.02em;color:#D5D8DB}
 .mark img{display:block;width:34px;height:34px;object-fit:contain}
@@ -255,7 +255,7 @@ span.pv-genzio{position:static;aspect-ratio:16/9}
 .sp-media img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .sp-media:hover img{transform:scale(1.04)}
 @media (max-width:900px){.sp-media{width:100%}}
-.sp-item:has(.sp-media:hover) .item-h a{text-decoration-color:#69BE28}
+.sp-item:has(.sp-media:hover) .item-h a{color:var(--hover);text-decoration-color:var(--hover)}
 /* Item heading: 1 step below a section heading, so the 2 never look alike. */
 .item-h{margin:0;font:800 clamp(22px,2.4vw,32px)/1.1 'Montserrat',Arial,sans-serif;letter-spacing:-.02em}
 .item-h a{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;text-decoration-thickness:2px}
@@ -280,7 +280,7 @@ picture>source{display:none}
 .post-row{display:flex;flex-direction:row;flex-wrap:wrap;gap:20px 40px;align-items:center;margin:0 -16px;padding:32px 16px;border-top:1px solid #0A2C52;transition:background-color .2s}
 .post-row>img{flex:1 1 260px;max-width:380px;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;outline:3px solid transparent;outline-offset:0;transition:outline-color .2s}
 .post-row>div{flex:3 1 380px;min-width:0;display:flex;flex-direction:column;gap:10px}
-@media (hover:hover){.post-row:hover{background:#0A1B30;color:#FFFFFF}.post-row:hover>img{outline-color:#69BE28}.post-row:hover h2{color:var(--hover);text-decoration:underline;text-decoration-color:#69BE28;text-underline-offset:6px;text-decoration-thickness:2px}}
+@media (hover:hover){.post-row:hover{background:#0A1B30;color:#FFFFFF}.post-row:hover>img{outline-color:var(--hover)}.post-row:hover h2{color:var(--hover);text-decoration:underline;text-decoration-color:var(--hover);text-underline-offset:6px;text-decoration-thickness:2px}}
 .post-row:focus-visible{background:#0A1B30;color:#FFFFFF}
 .post-row:focus-visible>img{outline-color:#69BE28}
 @media (max-width:600px){.post-row>img{max-width:none}}
@@ -318,7 +318,7 @@ picture>source{display:none}
 @media (min-width:1100px) and (min-height:900px){.post-side{position:sticky;top:96px}}
 .post-transcript{margin-top:40px;padding:16px 0;border-top:1px solid #0A2C52;border-bottom:1px solid #0A2C52}
 .post-transcript summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#A5AAAF;font:700 16px 'Montserrat',Arial,sans-serif}
-.post-transcript summary:hover{color:#FFFFFF}
+.post-transcript summary:hover{color:var(--hover)}
 .post-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .post-nav-a{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid #12355E;border-radius:2px;background:#06111F}
 .post-nav-a:hover{border-color:var(--hover);color:var(--hover)}
@@ -340,7 +340,7 @@ picture>source{display:none}
 .ct-pick-d{display:none;font-size:16px;line-height:1.45;color:#D5D8DB}
 .ct-pick.is-on{border-color:#69BE28;background:#0A2C52}
 .ct-pick:focus-visible{outline:3px solid #69BE28;outline-offset:2px}
-@media (hover:hover){.ct-pick:hover{border-left-color:#69BE28;background:#0A2C52}}
+@media (hover:hover){.ct-pick:hover{border-left-color:var(--hover);background:#0A2C52}}
 .ct-note{margin:32px 0 0;max-width:520px;color:#D5D8DB}
 .ct-mail{display:inline-flex;align-items:center;gap:12px;padding:6px 0;border-bottom:3px solid #69BE28;font:700 clamp(20px,2.2vw,28px) 'Montserrat',Arial,sans-serif;overflow-wrap:anywhere}
 @media (min-width:960px){.ct-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.ct-picks{grid-template-columns:1fr;gap:12px}.ct-pick{padding:18px 22px}.ct-pick-h{font-size:clamp(20px,1.9vw,26px)}.ct-pick-d{display:block}}
@@ -527,6 +527,7 @@ section.why-sec{padding:clamp(72px,9vw,140px) clamp(20px,4.5vw,64px)}
 .story-wrap{border-top:1px solid #0A2C52;display:flex;flex-wrap:wrap;gap:32px 64px;padding-top:40px}
 .story-steps{flex:1 1 220px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .story-btn{background:none;border:0;border-left:3px solid #0A2C52;padding:12px 0 12px 16px;min-height:44px;text-align:left;cursor:pointer;font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:18px;color:#8A9099}
+.story-btn:hover{color:var(--hover)}
 .story-panel{display:flex;flex-direction:column;gap:18px}
 .story-h{margin:0;font-family:'Montserrat',Arial,sans-serif;font-weight:800;font-size:clamp(24px,2.6vw,36px);letter-spacing:-0.02em}
 /* The wide DePIN Day photo. */
@@ -549,6 +550,7 @@ section.why-sec{padding:clamp(72px,9vw,140px) clamp(20px,4.5vw,64px)}
 .hp{position:absolute;left:-9999px}
 .form-status{margin:0;min-height:26px;font-weight:600}
 .btn-send{align-self:flex-start;background:#69BE28;color:#06111F;border:0;border-radius:2px;cursor:pointer;font-family:'Montserrat',Arial,sans-serif;font-weight:800;font-size:16px;padding:16px 28px;min-height:52px}
+.btn-send:hover{background:#FFFFFF;color:#06111F}
 
 /* Speaking page */
 /* Header: the stage photo fills it, a shade on top, the words at the bottom. */
@@ -651,7 +653,7 @@ section.why-sec{padding:clamp(72px,9vw,140px) clamp(20px,4.5vw,64px)}
 .live-when{font-family:'Montserrat',Arial,sans-serif;font-weight:800;font-size:clamp(22px,2.4vw,30px);font-variant-numeric:tabular-nums}
 /* YouTube player box (src/components/Video.astro). The no-JavaScript link keeps its dark text on hover, as the inline color did. */
 .yt-box{position:relative;aspect-ratio:16 / 9;background:#002346;overflow:hidden;width:100%}
-.yt-nojs:hover{background:var(--hover)}
+.yt-nojs:hover{background:var(--hover);color:#06111F}
 .yt-nojs{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;min-height:52px;background:#FFFFFF;color:#06111F;padding:14px 20px;font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:16px}
 /* Video cards (src/components/VideoCard.astro). */
 .vtext{display:flex;flex-direction:column;gap:6px}
@@ -700,10 +702,10 @@ section.why-sec{padding:clamp(72px,9vw,140px) clamp(20px,4.5vw,64px)}
 .ulink-green{font-weight:600;padding:10px 0;border-bottom:3px solid #69BE28}
 
 /* Cyber Monday deal sheet (/cyber-monday). Rows are links; the price sits on the right, under the name on phones. */
-.dl-nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;background:rgba(6,17,31,.94);border-bottom:1px solid #0A2C52}
+.dl-nav{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;background:rgba(6,17,31,.94);border-bottom:1px solid #0A2C52}
 .dl-nav a{flex:none;padding:9px 14px;border:1px solid #326496;border-radius:2px;font:700 15px 'Montserrat',Arial,sans-serif;color:#D5D8DB}
 .dl-nav a:hover{border-color:var(--hover);color:var(--hover)}
-.dl-sec{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px);scroll-margin-top:72px}
+.dl-sec{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px);scroll-margin-top:96px}
 .dl-sec .sec-h{margin-bottom:12px}
 .dl-part{margin:0 0 8px;font:800 14px 'Montserrat',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#69BE28}
 .dl-sub{margin:0 0 28px;max-width:720px;color:#D5D8DB;font-size:18px}
@@ -726,3 +728,5 @@ section.why-sec{padding:clamp(72px,9vw,140px) clamp(20px,4.5vw,64px)}
 .dl-none div{padding:16px 18px;background:#0A1B30;border:1px solid #12355E;font-size:16px;color:#D5D8DB}
 .dl-none b{display:block;margin-bottom:4px;font:800 16px 'Montserrat',Arial,sans-serif;color:#FFFFFF}
 @media (max-width:600px){.dl{grid-template-columns:minmax(0,1fr)}.dl-price{grid-column:1;grid-row:auto;text-align:left}.dl-now,.dl-was{display:inline;margin-right:10px}}
+.dl-disc{margin:0;max-width:640px;color:#FFFFFF;font-size:16px}
+.dl-aff{color:#A5AAAF}

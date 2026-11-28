@@ -23,7 +23,7 @@ export const sections: { id: string; part: string; title: string; sub: string; d
   ] },
   { id: 'headphones', part: 'Part 1, Amazon', title: 'Headphones and wearables', sub: 'The headline deals. Apple is cheaper on Amazon than at Apple.', deals: [
     ['AirPods Pro 3', '$149.00', '$249.00', 'Buy', 'Best headline deal of the sale. Earlier this month it was $179.', amz('AirPods Pro 3'), N],
-    ['Bose QuietComfort headphones', '$167.00', '$359.00', 'Check', '53% off on 1 source, $199 on another. The cheap AirPods Max alternative.', amz('Bose QuietComfort headphones'), N],
+    ['Bose QuietComfort headphones', '$167.00', '$359.00', 'Check', '53% off at 1 store, $199 at another. The cheap AirPods Max alternative.', amz('Bose QuietComfort headphones'), N],
     ['Samsung Galaxy Buds 4 Pro', '$169.99', '$249.99', 'If you need it', 'The Android pick over AirPods.', amz('Samsung Galaxy Buds 4 Pro'), N],
     ['Apple Watch SE 3 40mm', '$179.00', '$249.00', 'Buy', 'Cheapest Apple Watch worth buying.', amz('Apple Watch SE 3 40mm'), N],
     ['JBL Charge 6 speaker', '$139.95', '$199.95', 'If you need it', 'Waterproof, loud, doubles as a power bank.', amz('JBL Charge 6'), N],
@@ -74,7 +74,7 @@ export const sections: { id: string; part: string; title: string; sub: string; d
 
 export const noDeal: [string, string][] = [
   ['ChatGPT', 'No discount. Monthly plans only.'],
-  ['Claude', 'No sale. The annual Pro plan ($200 a year vs $240 monthly) is the only saving, all year.'],
+  ['Claude', 'No sale. The annual Pro plan ($200 a year vs $240 paying monthly) is the only saving, all year.'],
   ['Perplexity', 'No discount. Bonus credits only.'],
-  ['Apple Store', 'No Cyber Monday sale of its own. Amazon beats it on AirPods, iPads and Macs.'],
+  ['Apple Store', 'No price cuts. Apple gives a gift card with eligible products through Nov 30 instead. Amazon\'s cash discount beats it on AirPods Pro 3: $100 off vs a $50 gift card.'],
 ];
