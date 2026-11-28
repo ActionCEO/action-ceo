@@ -730,3 +730,8 @@ section.why-sec{padding:clamp(72px,9vw,140px) clamp(20px,4.5vw,64px)}
 @media (max-width:600px){.dl{grid-template-columns:minmax(0,1fr)}.dl-price{grid-column:1;grid-row:auto;text-align:left}.dl-now,.dl-was{display:inline;margin-right:10px}}
 .dl-disc{margin:0;max-width:640px;color:#FFFFFF;font-size:16px}
 .dl-aff{color:#A5AAAF}
+/* New host headshot: About portrait and the Speaking booking section. */
+.today-pic{display:block;width:100%;max-width:360px;margin-bottom:56px}
+.today-pic img,.book-pic img{display:block;width:100%;height:auto;border-radius:2px}
+@media (min-width:1000px){.today{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:0 clamp(48px,6vw,96px);align-items:start}.today-pic{max-width:none;margin:0}}
+.book-pic{display:block;width:100%;max-width:280px;margin-bottom:32px}

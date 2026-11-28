@@ -51,6 +51,8 @@ const steps = story.map((s) => ({ label: s.label }));
 </div>
 
 <section class="rv today" aria-label="Today">
+<picture class="pic today-pic"><source type="image/avif" srcset="/img/headshot-host-800.avif 800w, /img/headshot-host-1600.avif 1600w" sizes="(max-width: 1000px) 360px, 380px"><source type="image/webp" srcset="/img/headshot-host-800.webp 800w, /img/headshot-host-1600.webp 1600w" sizes="(max-width: 1000px) 360px, 380px"><img src="/img/headshot-host.jpg" width="1600" height="2143" loading="lazy" decoding="async" alt="Portrait of Action smiling, in a dark blazer and white shirt"></picture>
+<div class="today-rows">
 <div class="legal-row">
 <h2 class="item-h today-k">Day job</h2>
 <p class="today-v">I'm a Partner and the Chief Communications Officer at Laissez-Faire Group. Go-to-market strategy, marketing and communications sit with me, for teams in Web3, DePIN, fintech and decentralized AI. If you're launching, that's who you call. <a href="/lfg" class="go uline">Work with LFG</a></p>
@@ -63,6 +65,7 @@ const steps = story.map((s) => ({ label: s.label }));
 <div class="legal-row">
 <h2 class="item-h today-k">Home base</h2>
 <p class="today-v">San Diego, California.</p>
+</div>
 </div>
 </section>
 <CallOut lines={["That's the story.", 'The videos are better.']} links={[
