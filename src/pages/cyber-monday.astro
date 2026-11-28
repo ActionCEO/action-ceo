@@ -13,7 +13,7 @@ const isAmz = (u: string) => u.includes('amazon.com');
 <Header current="" />
 <PageHero img="studio-warm" big={1156} w={1156} h={650} alt="Action smiling at the camera in his studio" pos="50% 25%" posPhone="50% 20%">
 <h1 class="hero-h1">Cyber Monday deals worth your money.</h1>
-<p class="hero-p">The mainstream Amazon deals first: stocking stuffers, headphones, TVs, laptops and home. Then creator gear, AI tools and crypto security. Same order as the video.</p>
+<p class="hero-p">The mainstream Amazon deals first: stocking stuffers, headphones, TVs, laptops and home. Then creator gear, AI tools and crypto security. Same order as my Cyber Monday video on <a class="uline" href={SITE.youtube}>{SITE.channel}</a>.</p>
 <p><a class="btn no-ext" href={allDealsUrl} rel="sponsored nofollow noopener" target="_blank">Shop all Amazon Cyber Monday deals<span class="sr">, opens in a new tab</span></a></p>
 <p class="dl-note">Prices checked {checked}. Amazon's sale runs through {saleEnds}, and prices move fast, so check the price on the page before you buy. As an Amazon Associate I earn from qualifying purchases. Links to other brands go straight to them and pay me nothing. Nothing here is financial advice.</p>
 </PageHero>
@@ -33,7 +33,8 @@ const isAmz = (u: string) => u.includes('amazon.com');
 <li><a class="dl no-ext" href={url} target="_blank" rel={isAmz(url) ? 'sponsored nofollow noopener' : 'noopener'}>
 <span class="dl-name">{name}<span class:list={['dl-tag', tag === 'Buy' && 'buy']}>{tag}</span></span>
 <span class="dl-why">{why}</span>
-<span class="dl-ends">Ends {ends}<span class="sr">, opens in a new tab</span></span>
+<span class="dl-ends">Ends {ends}</span>
+<span class="dl-go">{isAmz(url) ? 'See on Amazon' : 'See the deal'}<span class="sr">, opens in a new tab</span></span>
 <span class="dl-price"><span class="dl-now">{now}</span>{was && <span class="dl-was"><span class="sr">was </span>{was}</span>}</span>
 </a></li>
 ))}

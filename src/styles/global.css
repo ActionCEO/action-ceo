@@ -68,7 +68,7 @@ summary{cursor:pointer}
 .soc:hover{border-color:var(--hover);color:var(--hover)}
 @media (max-width:600px){.socials{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.soc{display:flex;min-width:0;padding:10px 12px}.soc-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 /* Links that leave the site open in a new tab (added at build) and get a small arrow in running text. */
-.prose a[target="_blank"]::after,.ext::after{content:"";display:inline-block;width:.7em;height:.7em;margin-left:.3em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") center/contain no-repeat}
+.prose a[target="_blank"]::after,.ext::after,.dl-go::after{content:"";display:inline-block;width:.7em;height:.7em;margin-left:.3em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") center/contain no-repeat}
 .nw{white-space:nowrap}
 /* Video cards (Home, Blog, show pages). */
 .vcard{display:flex;flex-direction:column;gap:14px}
@@ -717,6 +717,8 @@ section.why-sec{padding:clamp(72px,9vw,140px) clamp(20px,4.5vw,64px)}
 .dl-price{grid-column:2;grid-row:1/span 3;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dl-now{display:block;font:800 clamp(20px,2vw,26px) 'Montserrat',Arial,sans-serif;color:#FFFFFF}
 .dl-was{display:block;color:#A5AAAF;font-size:14px;text-decoration:line-through}
+.dl-go{grid-column:1;justify-self:start;margin-top:6px;color:#69BE28;font:700 15px 'Montserrat',Arial,sans-serif}
+.dl:hover .dl-go{text-decoration:underline}
 .dl-tag{display:inline-block;margin-left:10px;padding:2px 8px;border:1px solid #326496;border-radius:2px;font:700 12px 'Montserrat',Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#D5D8DB;vertical-align:3px;text-decoration:none}
 .dl-tag.buy{border-color:#69BE28;color:#69BE28}
 .dl-note{margin:0;color:#A5AAAF;font-size:15px;max-width:720px}
