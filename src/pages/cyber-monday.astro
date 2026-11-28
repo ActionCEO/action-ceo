@@ -1,0 +1,60 @@
+---
+// Cyber Monday deal sheet that goes with the Nov 30 video. All the deals live in src/data/cyber-monday.ts.
+// Amazon links carry the referral tag, so they get rel="sponsored". Brand links pay nothing.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import PageHero from '../components/PageHero.astro';
+import CallOut from '../components/CallOut.astro';
+import { SITE } from '../site';
+import { sections, noDeal, checked, saleEnds, allDealsUrl } from '../data/cyber-monday';
+const isAmz = (u: string) => u.includes('amazon.com');
+---
+<Base page="cyberMonday">
+<Header current="" />
+<PageHero img="studio-warm" big={1156} w={1156} h={650} alt="Action smiling at the camera in his studio" pos="50% 25%" posPhone="50% 20%">
+<h1 class="hero-h1">Cyber Monday deals worth your money.</h1>
+<p class="hero-p">The mainstream Amazon deals first: stocking stuffers, headphones, TVs, laptops and home. Then creator gear, AI tools and crypto security. Same order as the video.</p>
+<p><a class="btn no-ext" href={allDealsUrl} rel="sponsored nofollow noopener" target="_blank">Shop all Amazon Cyber Monday deals<span class="sr">, opens in a new tab</span></a></p>
+<p class="dl-note">Prices checked {checked}. Amazon's sale runs through {saleEnds}, and prices move fast, so check the price on the page before you buy. As an Amazon Associate I earn from qualifying purchases. Links to other brands go straight to them and pay me nothing. Nothing here is financial advice.</p>
+</PageHero>
+
+<nav class="pad dl-nav" aria-label="Deal sections">
+{sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+<a href="#no-deal">No deal</a>
+</nav>
+
+{sections.map((s, i) => (
+<section class:list={['pad dl-sec', i % 2 ? 'alt' : '']} id={s.id} aria-labelledby={`${s.id}-h`}>
+<p class="dl-part">{s.part}</p>
+<h2 class="sec-h" id={`${s.id}-h`}>{s.title}</h2>
+<p class="dl-sub">{s.sub}</p>
+<ul class="dl-list" role="list">
+{s.deals.map(([name, now, was, tag, why, url, ends]) => (
+<li><a class="dl no-ext" href={url} target="_blank" rel={isAmz(url) ? 'sponsored nofollow noopener' : 'noopener'}>
+<span class="dl-name">{name}<span class:list={['dl-tag', tag === 'Buy' && 'buy']}>{tag}</span></span>
+<span class="dl-why">{why}</span>
+<span class="dl-ends">Ends {ends}<span class="sr">, opens in a new tab</span></span>
+<span class="dl-price"><span class="dl-now">{now}</span>{was && <span class="dl-was"><span class="sr">was </span>{was}</span>}</span>
+</a></li>
+))}
+</ul>
+</section>
+))}
+
+<section class="pad dl-sec" id="no-deal" aria-labelledby="no-deal-h">
+<h2 class="sec-h" id="no-deal-h">No Cyber Monday deal this year</h2>
+<p class="dl-sub">Save yourself the search. These had no real discount when I checked.</p>
+<div class="dl-none">{noDeal.map(([n, t]) => <div><b>{n}</b>{t}</div>)}</div>
+</section>
+
+<section class="pad dl-sec alt" aria-labelledby="before-h">
+<h2 class="sec-h" id="before-h">Before you check out</h2>
+<p class="dl-sub">Match the exact model, size and seller. Check the last 30 to 90 days of prices on <a class="uline" href="https://keepa.com/">Keepa</a> or <a class="uline" href="https://camelcamelcamel.com/">CamelCamelCamel</a>. Most software deals only discount the first year, then renew at full price. Hardware wallets: buy from the maker's own store, never a third-party seller.</p>
+<p class="dl-note">Tags: Buy is a strong deal. Check means sources disagree on the price, or the deal is a percentage with no confirmed price yet.</p>
+</section>
+
+<CallOut lines={['Watch the breakdown.', "I'll tell you what's worth it."]} links={[
+  { label: `Watch ${SITE.channel}`, href: SITE.youtube, icon: 'youtube', title: `${SITE.channel} on YouTube` },
+  { label: 'Read the blog', href: '/blog' },
+]} />
+</Base>

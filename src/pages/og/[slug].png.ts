@@ -13,7 +13,7 @@ import { livePosts } from '../../lib/content';
 const read = (p: string) => fs.readFileSync(path.resolve(p));
 const uri = (p: string, mime: string) => `data:${mime};base64,${read(p).toString('base64')}`;
 const CACHE = path.resolve('.cache/og');
-const STILL: Record<string, string> = { about: 'studio-smile', work: 'depin-stage', project: 'depin-stage', speaking: 'depin-panel', shows: 'studio-live', lfg: 'studio-warm', contact: 'studio-smile', blog: 'studio-interview' };
+const STILL: Record<string, string> = { about: 'studio-smile', work: 'depin-stage', project: 'depin-stage', speaking: 'depin-panel', shows: 'studio-live', lfg: 'studio-warm', contact: 'studio-smile', blog: 'studio-interview', cyberMonday: 'studio-warm' };
 
 export async function getStaticPaths() {
   const pages = Object.entries(PAGES).map(([key, p]) => ({ params: { slug: key === 'home' ? 'home' : p.path.replace(/^\//, '').replace(/\//g, '-') }, props: { title: p.og, sub: p.ogSub ?? '', still: STILL[key] ?? 'studio-hero' } }));

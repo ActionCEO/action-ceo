@@ -76,6 +76,24 @@ if (navEl) {
   upd();
 }
 
+// Word band on Home: CSS moves it with the scroll where the browser supports scroll-driven animation.
+// Firefox and Safari before 26 do not, so the band sat frozen there. This moves it along the same path from script.
+// With "reduce motion" switched on it stays still on purpose.
+const band = document.querySelector('.band');
+if (band && !reduce && !(window.CSS && CSS.supports('animation-timeline: view()'))) {
+  let queued = false;
+  const upd = () => {
+    queued = false;
+    const r = band.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+    band.style.transform = innerWidth <= 800 ? `translateX(calc(${6 * (1 - p)}vw - ${58 * p}%))` : `translateX(${8 - 46 * p}vw)`;
+  };
+  const go = () => { if (!queued) { queued = true; requestAnimationFrame(upd); } };
+  addEventListener('scroll', go, { passive: true });
+  addEventListener('resize', go, { passive: true });
+  upd();
+}
+
 // Reveals: each block fades up 1 time when it scrolls into view, then stays. Anything already on screen (or above it)
 // is left alone, and .mo goes on <html> only after that check, so nothing visible ever blinks out.
 const rv = $$('.rv, .rows > *, .ci');
